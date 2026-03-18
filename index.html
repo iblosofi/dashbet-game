@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashbet Telegram Bot</title>
+    <style>
+        /* ያንተ ምርጥ ከለሮች (ጥቁርና ኒዮን አረንጓዴ) */
+        body {
+            background-color: #0b1410; 
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .header {
+            color: #00ff88; 
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px #00ff88;
+            letter-spacing: 2px;
+        }
+
+        .sub-header {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        .balance-container {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .balance {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* የ Slot ማሽን ዲዛይን */
+        .slot-machine {
+            background: linear-gradient(145deg, #1a2a22, #0b1410);
+            border: 4px solid #00ff88;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+            display: flex;
+            gap: 15px;
+        }
+
+        .reel {
+            width: 85px;
+            height: 110px;
+            background-color: #050a08;
+            border: 2px solid #00ff88;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            transition: transform 0.1s;
+        }
+
+        .controls {
+            margin-top: 40px;
+        }
+
+        .spin-btn {
+            background-color: #00ff88;
+            color: #0b1410;
+            border: none;
+            padding: 18px 60px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 255, 136, 0.5);
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .spin-btn:active {
+            transform: scale(0.92);
+            box-shadow: 0 3px 10px rgba(0, 255, 136, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">DASHBET SLOT</div>
+    <div class="sub-header">Official Telegram Bot Game</div>
+
+    <div class="balance-container">
+        <div class="balance">Balance: <span style="color: #00ff88;" id="balanceText">1000</span> ETB</div>
+    </div>
+
+    <div class="slot-machine">
+        <div class="reel" id="reel1">💰</div>
+        <div class="reel" id="reel2">💰</div>
+        <div class="reel" id="reel3">💰</div>
+    </div>
+
+    <div class="controls">
+        <button class="spin-btn" onclick="spin()">SPIN</button>
+    </div>
+
+    <script>
+        let balance = 1000;
+        const symbols = ['💎', '🍀', '💰', '7️⃣', '🍒', '⭐'];
+
+        function spin() {
+            if (balance < 10) {
+                alert("Balance በቂ አይደለም!");
+                return;
+            }
+
+            // ከባላንስ ላይ 10 ብር ቀንሱ (ለሙከራ)
+            balance -= 10;
+            document.getElementById('balanceText').innerText = balance;
+
+            const r1 = symbols[Math.floor(Math.random() * symbols.length)];
+            const r2 = symbols[Math.floor(Math.random() * symbols.length)];
+            const r3 = symbols[Math.floor(Math.random() * symbols.length)];
+
+            document.getElementById('reel1').innerText = r1;
+            document.getElementById('reel2').innerText = r2;
+            document.getElementById('reel3').innerText = r3;
+
+            // ሶስቱም እኩል ከሆኑ (Jackpot)
+            if (r1 === r2 && r2 === r3) {
+                balance += 500;
+                document.getElementById('balanceText').innerText = balance;
+                setTimeout(() => alert("እንኳን ደስ አለህ! 500 ETB አሸንፈሃል! 🎉"), 100);
+            }
+        }
+    </script>
+
+</body>
+</html>
